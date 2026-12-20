@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>CSV Inspector</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <p class="eyebrow">Local data tool</p>
+      <h1>CSV Inspector</h1>
+      <p>Check an export before you use or share it. This page does not send or save your CSV.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">Open a CSV</h2>
+      <form id="csv-form" autocomplete="off">
+        <div class="drop-zone" id="drop-zone">
+          <label for="csv-file">Choose a local file</label>
+          <input type="file" id="csv-file" accept=".csv,text/csv,text/plain" aria-describedby="file-help">
+          <p class="hint" id="file-help">Or drop a CSV file here. Files open at once.</p>
+        </div>
+        <label for="csv-text">Or paste CSV text</label>
+        <textarea id="csv-text" rows="6" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="csv-limits"></textarea>
+        <p class="hint" id="csv-limits">Use a comma and a header row. Limit: 1 MiB, 5,000 data rows, and 64 columns. Files must use UTF-8.</p>
+        <div class="actions">
+          <button type="submit" class="primary">Inspect CSV</button>
+          <button type="button" id="load-sample">Try sample</button>
+        </div>
+      </form>
+      <p id="feedback" role="status">Choose a file, paste text, or try the sample.</p>
+      <noscript><p>This tool needs JavaScript. Turn it on to inspect your CSV locally.</p></noscript>
+    </section>
+
+    <section class="panel" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-top">
+        <div>
+          <h2 id="results-title">Rows</h2>
+          <p class="hint" id="counts" role="status"></p>
+        </div>
+        <div class="filter">
+          <label for="row-filter">Filter rows</label>
+          <input type="search" id="row-filter" maxlength="256" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Find text in any cell">
+        </div>
+      </div>
+      <p id="empty-rows" hidden></p>
+      <div class="table-wrap" id="table-wrap" tabindex="0" role="region" aria-label="CSV rows, scroll for more columns">
+        <table>
+          <caption class="sr-only">CSV data</caption>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <nav id="pagination" class="pagination" aria-label="Result pages" hidden>
+        <button type="button" id="previous-page">Previous</button>
+        <p id="page-info" role="status"></p>
+        <button type="button" id="next-page">Next</button>
+      </nav>
+    </section>
+
+  </main>
+</body>
+</html>
